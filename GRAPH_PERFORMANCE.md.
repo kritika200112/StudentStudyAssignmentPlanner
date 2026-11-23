@@ -1,0 +1,75 @@
+# Graph Performance Analysis
+
+## 1. Experiment Overview
+
+The graph performance experiment measured the execution time of Breadth-First Search (BFS) and Depth-First Search (DFS).
+
+Two graph types were tested:
+
+- Sparse graphs: approximately 2 edges per vertex.
+- Dense graphs: approximately 10% of the possible directed edges.
+
+Five graph sizes were tested: 100, 250, 500, 750, and 1000 vertices.
+
+Each configuration was executed three times.
+
+## 2. Experimental Setup
+
+The experiment recorded:
+
+- Graph type
+- Number of vertices
+- Number of edges
+- Trial number
+- BFS execution time in nanoseconds
+- DFS execution time in nanoseconds
+
+The graph was constructed with a connected chain so traversal could begin at the first vertex and reach the other vertices.
+
+## 3. Results
+
+The raw measurements are saved in `graph_performance_results.csv`.
+
+The experiment contains 30 measurements in total:
+
+- 5 graph sizes
+- 2 graph types
+- 3 trials per configuration
+
+## 4. Analysis
+
+The sparse graphs contained relatively few edges compared with their number of vertices. Their traversal times were generally lower because BFS and DFS had fewer connections to examine.
+
+The dense graphs contained substantially more edges. Their traversal times were generally higher because each vertex had more neighboring vertices to examine.
+
+Some execution times varied between trials. This is expected because of JVM activity, operating-system scheduling, and other background processes.
+
+The measurements support the expected adjacency-list traversal complexity of O(V + E), where V is the number of vertices and E is the number of edges.
+
+## 5. Conclusion
+
+The experiment demonstrates that graph density affects traversal performance. Sparse graphs require examining fewer edges, while dense graphs require more edge examinations.
+
+The results are consistent with the theoretical O(V + E) time complexity of BFS and DFS using an adjacency-list representation.
+
+The CSV file preserves the raw experimental data for verification and chart creation.
+
+## 6. Average Execution Times
+
+The following values are the average execution times from three trials, measured in nanoseconds.
+
+| Graph Type | Vertices | Average BFS (ns) | Average DFS (ns) |
+|---|---:|---:|---:|
+| Sparse | 100 | 785069 | 560903 |
+| Sparse | 250 | 190208 | 132250 |
+| Sparse | 500 | 923083 | 415833 |
+| Sparse | 750 | 460417 | 109514 |
+| Sparse | 1000 | 274681 | 207570 |
+| Dense | 100 | 428806 | 420181 |
+| Dense | 250 | 1071055 | 1048014 |
+| Dense | 500 | 8624500 | 4668764 |
+| Dense | 750 | 6726945 | 4437444 |
+| Dense | 1000 | 13743986 | 6546125 |
+
+These averages help compare traversal performance across graph sizes and densities. Individual trial times vary because of JVM and system activity.
+

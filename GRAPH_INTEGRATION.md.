@@ -1,0 +1,43 @@
+# Graph Integration with Student Study Assignment Planner
+
+## 1. Integration Overview
+
+The Assignment Dependency Graph is integrated with the existing StudyPlanner class.
+
+The StudyPlanner manages assignment records, while AssignmentGraph stores relationships between assignments.
+
+## 2. Authoritative Data Source
+
+The StudyPlanner is the authoritative source for assignment information.
+
+Each assignment is identified by its unique assignment ID.
+
+The graph uses assignment IDs as vertices rather than storing duplicate assignment objects.
+
+## 3. Adding Assignments
+
+When a task is added to StudyPlanner, its assignment ID is also added as a vertex in the dependency graph.
+
+## 4. Removing Assignments
+
+When a task is removed from StudyPlanner, its corresponding graph vertex is removed.
+
+The graph also removes edges connected to that vertex to prevent stale relationships.
+
+## 5. Managing Dependencies
+
+StudyPlanner provides methods to:
+
+- Add a dependency between assignments.
+- Remove a dependency.
+- Retrieve the dependency graph.
+- Find dependent assignments.
+- Find a dependency path between assignments.
+
+## 6. Consistency
+
+The graph uses assignment IDs to connect relationships to existing task records.
+
+StudyPlanner remains responsible for task information, while AssignmentGraph manages dependency relationships.
+
+This separation avoids duplicating assignment data and helps maintain consistency.

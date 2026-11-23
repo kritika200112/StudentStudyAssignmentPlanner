@@ -1,0 +1,67 @@
+# Graph Traversal: BFS and DFS
+
+## 1. Breadth-First Search (BFS)
+
+BFS visits vertices level by level, starting from a selected
+vertex. It uses a queue to keep track of vertices waiting
+to be visited.
+
+### BFS Pseudocode
+
+1. Create an empty queue.
+2. Create an empty visited set.
+3. Add the starting vertex to the queue and visited set.
+4. While the queue is not empty:
+   - Remove the first vertex from the queue.
+   - Add it to the traversal result.
+   - Examine its neighbors in insertion order.
+   - Add each unvisited neighbor to the visited set and queue.
+5. Return the traversal result.
+
+## 2. Depth-First Search (DFS)
+
+DFS explores one path as far as possible before
+backtracking. It uses a stack to manage vertices.
+
+### DFS Pseudocode
+
+1. Create an empty stack.
+2. Create an empty visited set.
+3. Push the starting vertex onto the stack.
+4. While the stack is not empty:
+   - Pop a vertex from the stack.
+   - If it has not been visited:
+     - Mark it as visited.
+     - Add it to the traversal result.
+     - Push its unvisited neighbors in reverse insertion order.
+5. Return the traversal result.
+
+## 3. Deterministic Traversal
+
+The graph uses LinkedHashMap to preserve vertex and
+neighbor insertion order. This makes traversal results
+predictable and repeatable.
+
+## 4. Reachability and Path Finding
+
+The graph traversal component also supports reachability
+checks and path reconstruction.
+
+BFS records each discovered vertex's predecessor.
+When the destination is reached, the predecessor
+information is used to reconstruct the path.
+
+If the destination cannot be reached, the method
+returns an empty list.
+
+## 5. Complexity Analysis
+
+For an adjacency-list graph:
+
+- BFS: O(V + E)
+- DFS: O(V + E)
+- Reachability using BFS: O(V + E)
+- Path reconstruction after BFS: O(V) in the worst case
+
+V represents the number of vertices.
+E represents the number of edges.

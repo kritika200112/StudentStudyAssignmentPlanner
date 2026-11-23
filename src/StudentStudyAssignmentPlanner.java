@@ -1,3 +1,5 @@
+import java.util.List;
+
 public class StudentStudyAssignmentPlanner {
 
     public static void main(String[] args) {
@@ -23,7 +25,6 @@ public class StudentStudyAssignmentPlanner {
         planner.addTask(task2);
         planner.addTask(task3);
 
-        // Add incomplete assignments to the processing queue.
         for (ProjectTask task : planner.getAllTasks()) {
             if (!task.isCompleted()) {
                 queue.addTask(task);
@@ -34,6 +35,36 @@ public class StudentStudyAssignmentPlanner {
         System.out.println("----------------------------------");
         System.out.println("Student: " + student.getName());
         System.out.println("Student ID: " + student.getStudentId());
+
+        // Sequential search
+        System.out.println("\nSequential Search for A102:");
+        ProjectTask sequentialResult =
+                SequenceSearch.findByAssignmentId(
+                        planner.getAllTasks(), "A102");
+
+        System.out.println(sequentialResult);
+
+        // Binary search
+        System.out.println("\nBinary Search for A102:");
+        List<ProjectTask> idSortedTasks = MergeSort.sort(
+                planner.getAllTasks(),
+                TaskComparators.BY_ASSIGNMENT_ID);
+
+        ProjectTask binaryResult =
+                BinarySearch.findByAssignmentId(
+                        idSortedTasks, "A102");
+
+        System.out.println(binaryResult);
+
+        // Insertion sort
+        System.out.println("\nAssignments sorted by priority and due date:");
+        List<ProjectTask> sortedTasks = InsertionSort.sort(
+                planner.getAllTasks(),
+                TaskComparators.BY_PRIORITY_THEN_DUE_DATE);
+
+        for (ProjectTask task : sortedTasks) {
+            System.out.println(task);
+        }
 
         System.out.println("\nAll assignments:");
         for (ProjectTask task : planner.getAllTasks()) {

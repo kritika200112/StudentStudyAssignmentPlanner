@@ -1,13 +1,14 @@
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class StudyPlanner {
 
     private final List<ProjectTask> tasks;
+    private final AssignmentGraph dependencyGraph;
 
     public StudyPlanner() {
         tasks = new ArrayList<>();
+        dependencyGraph = new AssignmentGraph();
     }
 
     public void addTask(ProjectTask task) {
@@ -22,6 +23,7 @@ public class StudyPlanner {
         }
 
         tasks.add(task);
+        dependencyGraph.addVertex(task.getAssignmentId());
     }
 
     public ProjectTask getTask(String assignmentId) {
@@ -40,6 +42,7 @@ public class StudyPlanner {
     public boolean updateTask(String assignmentId, String newTitle,
                               String newCourse, String newDueDate,
                               int newPriority) {
+
         ProjectTask task = getTask(assignmentId);
 
         task.setTitle(newTitle);
@@ -59,7 +62,10 @@ public class StudyPlanner {
             return false;
         }
 
-        return tasks.remove(task);
+        tasks.remove(task);
+        dependencyGraph.removeVertex(assignmentId);
+
+        return true;
     }
 
     public List<ProjectTask> getAllTasks() {
@@ -84,6 +90,49 @@ public class StudyPlanner {
 
     public int getIncompleteTaskCount() {
         return getTaskCount() - getCompletedTaskCount();
+    }
+
+    // Add a directed dependency between two assignments.
+    // The first assignment must be completed before the second.
+    public boolean addDependency(
+            String prerequisiteId,
+            String dependentId,
+            double estimatedStudyHours) {
+
+        getTask(prerequisiteId);
+        getTask(dependentId);
+
+        return dependencyGraph.addEdge(
+                prerequisiteId,
+                dependentId,
+                estimatedStudyHours);
+    }
+
+    // Remove an assignment dependency.
+    public boolean removeDependency(
+            String prerequisiteId,
+            String dependentId) {
+
+        return dependencyGraph.removeEdge(
+                prerequisiteId, dependentId);
+    }
+
+    // Access the assignment dependency graph.
+    public AssignmentGraph getDependencyGraph() {
+        return dependencyGraph;
+    }
+
+    // Find assignments that depend directly on another assignment.
+    public List<String> getDependentAssignments(String assignmentId) {
+        return dependencyGraph.getNeighbors(assignmentId);
+    }
+
+    // Find a dependency path between two assignments.
+    public List<String> findDependencyPath(
+            String startId, String destinationId) {
+
+        return GraphTraversal.findPath(
+                dependencyGraph, startId, destinationId);
     }
 
     private ProjectTask findTaskById(String assignmentId) {

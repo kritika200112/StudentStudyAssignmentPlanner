@@ -1,0 +1,85 @@
+# Project Milestone 9: Graph Representation and Traversal Component
+
+## 1. Introduction
+
+This milestone adds an Assignment Dependency Graph to the Student Study Assignment Planner. The graph represents relationships between assignments and supports graph traversal, reachability, and path finding.
+
+## 2. Graph Design
+
+The implementation uses a directed, weighted adjacency-list graph.
+
+Each vertex represents an assignment identified by its unique assignment ID. A directed edge from one assignment to another represents a prerequisite relationship.
+
+The edge weight represents estimated study hours.
+
+A LinkedHashMap is used to preserve insertion order and provide predictable traversal results.
+
+## 3. Graph Operations
+
+The AssignmentGraph class supports:
+
+- Adding and removing vertices.
+- Adding and removing directed edges.
+- Checking whether vertices and edges exist.
+- Retrieving neighboring vertices.
+- Retrieving edge weights.
+- Counting vertices and edges.
+- Checking whether the graph is empty.
+- Clearing the graph.
+- Validating graph structure.
+
+Self-loops and edges involving missing vertices are rejected. Duplicate edges are not added.
+
+## 4. Graph Traversal
+
+The GraphTraversal class implements:
+
+- Breadth-First Search (BFS).
+- Depth-First Search (DFS).
+- Reachability checks.
+- Path finding with predecessor reconstruction.
+
+BFS uses a queue, while DFS uses a stack. Both traverse neighbors in a deterministic order.
+
+If no path exists between two vertices, the path-finding method returns an empty list.
+
+## 5. Integration
+
+The graph is integrated into StudyPlanner.
+
+StudyPlanner remains the authoritative source of assignment records. Assignment IDs are used as graph vertices.
+
+Adding or removing an assignment updates the corresponding graph vertex. Removing a vertex also removes its connected edges.
+
+## 6. Testing
+
+The graph component includes automated tests for graph operations, traversal, reachability, path finding, invalid edges, and graph structure.
+
+The complete project regression test run reported:
+
+- 76 tests passed.
+- 0 tests failed.
+
+## 7. Performance Experiment
+
+BFS and DFS were tested on sparse and dense graphs with 100, 250, 500, 750, and 1000 vertices.
+
+Each graph configuration was measured three times.
+
+Execution times were recorded in nanoseconds and saved in graph_performance_results.csv.
+
+The results generally showed higher traversal times for denser graphs because they contain more edges to examine.
+
+The observed results are consistent with the expected O(V + E) time complexity of BFS and DFS using an adjacency list.
+
+## 8. Conclusion
+
+This milestone successfully adds graph representation and traversal functionality to the Student Study Assignment Planner.
+
+The implementation supports assignment dependency management, graph traversal, path analysis, and performance measurement.
+
+The automated regression test run completed with 76 passing tests and no failures.
+
+#3 8. AI Use Disclosure
+
+I used ChatGpt to help me understand the project requirements, and correct grammar.

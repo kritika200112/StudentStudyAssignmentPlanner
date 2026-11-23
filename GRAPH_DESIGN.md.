@@ -1,0 +1,77 @@
+# Assignment Dependency Graph
+
+## 1. Graph Overview
+
+The project uses a directed, weighted graph to represent
+dependencies between student assignments.
+
+Each vertex represents one assignment, identified by its
+unique assignment ID.
+
+Each directed edge represents a prerequisite relationship.
+An edge from A to B means assignment A is a prerequisite
+for assignment B.
+
+The edge weight represents the estimated study hours
+associated with that dependency.
+
+The relationships in the example graph are illustrative.
+
+## 2. Graph Representation
+
+The graph uses an adjacency list implemented with
+LinkedHashMap.
+
+This representation stores each assignment and its
+outgoing connections.
+
+LinkedHashMap preserves insertion order, allowing BFS
+and DFS to produce deterministic traversal results.
+
+## 3. Graph Vertices
+
+The example contains seven vertices:
+
+- A101
+- A102
+- A103
+- A104
+- A105
+- A106
+- A107
+
+## 4. Graph Edges
+
+| Starting Vertex | Destination | Weight |
+|---|---|---:|
+| A101 | A102 | 2.0 |
+| A101 | A103 | 3.0 |
+| A102 | A104 | 1.0 |
+| A103 | A105 | 4.0 |
+| A104 | A106 | 2.0 |
+| A105 | A106 | 1.0 |
+
+## 5. Graph Characteristics
+
+- Directed graph
+- Weighted graph
+- Seven vertices
+- Six edges
+- Branching structure
+- One isolated vertex (A107)
+- Self-loops are rejected
+- Duplicate edges are rejected
+- Cycles are permitted by the graph implementation
+
+## 6. Diagram
+
+```mermaid
+flowchart TD
+    A101 -->|2.0 hours| A102
+    A101 -->|3.0 hours| A103
+    A102 -->|1.0 hour| A104
+    A103 -->|4.0 hours| A105
+    A104 -->|2.0 hours| A106
+    A105 -->|1.0 hour| A106
+    A107
+```

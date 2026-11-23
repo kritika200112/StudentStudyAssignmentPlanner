@@ -1,0 +1,29 @@
+# Assignment Dependency Graph Diagram
+
+This directed, weighted graph represents illustrative assignment dependencies.
+
+- Each node represents an assignment.
+- Each arrow points from a prerequisite to a dependent assignment.
+- Each edge label represents estimated study hours.
+- A107 is an isolated vertex.
+- The edge from A106 to A101 demonstrates that cycles are permitted.
+
+```mermaid
+flowchart TD
+    A101 -->|2 hours| A102
+    A101 -->|3 hours| A103
+    A102 -->|1 hour| A104
+    A103 -->|4 hours| A105
+    A104 -->|2 hours| A106
+    A105 -->|1 hour| A106
+    A106 -->|1.5 hours| A101
+    A107
+```
+
+## Graph Features
+
+- Seven vertices
+- Seven directed edges
+- A branching path from A101
+- A directed cycle: A101 → A102 → A104 → A106 → A101
+- An isolated vertex: A107
