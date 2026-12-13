@@ -38,25 +38,15 @@ The experiment contains 30 measurements in total:
 
 ## 4. Analysis
 
-The sparse graphs contained relatively few edges compared with their number of vertices. Their traversal times were generally lower because BFS and DFS had fewer connections to examine.
+4. Analysis
 
-The dense graphs contained substantially more edges. Their traversal times were generally higher because each vertex had more neighboring vertices to examine.
+The results show that graph density can affect BFS and DFS traversal performance. Dense graphs generally required more processing time than sparse graphs of comparable sizes because they contained significantly more edges.
 
-Some execution times varied between trials. This is expected because of JVM activity, operating-system scheduling, and other background processes.
+However, execution times did not increase consistently with every graph size. For example, the 100-vertex dense graph was faster than the corresponding sparse graph in these trials. Some larger graph measurements also varied between sizes.
 
-The measurements support the expected adjacency-list traversal complexity of O(V + E), where V is the number of vertices and E is the number of edges.
+These differences may result from JVM activity, operating-system scheduling, memory behavior, and other background processes. Therefore, individual measurements should be interpreted carefully.
 
-## 5. Conclusion
-
-The experiment demonstrates that graph density affects traversal performance. Sparse graphs require examining fewer edges, while dense graphs require more edge examinations.
-
-The results are consistent with the theoretical O(V + E) time complexity of BFS and DFS using an adjacency-list representation.
-
-The CSV file preserves the raw experimental data for verification and chart creation.
-
-## 6. Average Execution Times
-
-The following values are the average execution times from three trials, measured in nanoseconds.
+The results are consistent with the expected adjacency-list traversal time complexity of (O(V+E)), since traversal examines vertices and their adjacent edges. The experiment illustrates why both vertex count and edge count matter when evaluating graph performance.
 
 | Graph Type | Vertices | Average BFS (ns) | Average DFS (ns) |
 |---|---:|---:|---:|
